@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EZ Grader Calculator - Free Online Grade Calculator</title>
+
+<meta name="description" content="Use our free EZ Grader Calculator to calculate test grades, correct answers, wrong answers and percentages instantly. Perfect for teachers and students.">
+
+<meta name="keywords" content="EZ Grader Calculator, Online Grade Calculator, Test Grade Calculator, Exam Percentage Calculator">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #252525;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 34px;
+    line-height: 1.3;
+    color: #172554;
+    text-align: center;
+}
+
+.intro {
+    text-align: center;
+    color: #555;
+    margin-bottom: 28px;
+}
+
+.calculator {
+    max-width: 480px;
+    margin: 25px auto 45px;
+    padding: 28px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    border: 1px solid #e5e7eb;
+}
+
+.calculator h2 {
+    text-align: center;
+    color: #1e40af;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.result {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    background: #eff6ff;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result h3 {
+    font-size: 32px;
+    color: #1d4ed8;
+    margin: 5px;
+}
+
+.result p {
+    margin: 7px;
+}
+
+.error {
+    color: #dc2626;
+    text-align: center;
+    font-weight: bold;
+}
+
+.redirect-note {
+    color: #555;
+    font-size: 13px;
+}
+
+.content-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+h2 {
+    color: #172554;
+    margin-top: 25px;
+}
+
+h3 {
+    color: #1e40af;
+}
+
+a {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .calculator {
+        padding: 20px;
+    }
+
+    .content-section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- MAIN HEADING -->
+<h1>EZ Grader Calculator   Free Online Grade Calculator</h1>
+
+<!-- INTRODUCTION -->
+<p class="intro">
+Use our free EZ Grader Calculator to calculate test scores,
+correct answers, and percentages instantly. Simply enter the
+total number of questions and wrong answers to find your grade.
+This easy-to-use tool is perfect for teachers, students, and educators.
+</p>
+
+<!-- CALCULATOR TOOL -->
+<div class="calculator">
+
+<h2>EZ Grader Calculator</h2>
+
+<label for="total">Total Questions</label>
+<input type="number" id="total" min="1" placeholder="Enter total questions">
+
+<label for="wrong">Wrong Answers</label>
+<input type="number" id="wrong" min="0" placeholder="Enter wrong answers">
+
+<button onclick="calculateGrade()">Calculate Grade</button>
+
+<p class="error" id="error"></p>
+
+<div class="result" id="result">
+
+<p>Correct Answers</p>
+<h3 id="correct">0</h3>
+
+<p>Incorrect Answers</p>
+<h3 id="incorrect">0</h3>
+
+<p>Your Test Percentage</p>
+<h3 id="percentage">0%</h3>
+
+<p>Your Grade: <strong id="grade">A</strong></p>
+
+<p class="redirect-note" id="redirectNote"></p>
+
+</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content-section">
+
+<h2>What Is an EZ Grader Calculator?</h2>
+
+<p>
+An EZ Grader Calculator is a simple online tool that helps
+teachers and students calculate test scores without doing
+manual calculations. By entering the total number of questions
+and the number of wrong answers, users can quickly find their
+correct answers and test percentage.
+</p>
+
+<p>
+Whether you are grading a classroom quiz, school examination,
+practice test, or assignment, this calculator makes the process
+faster and easier.
+</p>
+
+<h2>How to Use the EZ Grader Calculator</h2>
+
+<p>Follow these simple steps to calculate your test grade:</p>
+
+<ol>
+<li>Enter the total number of questions in your test.</li>
+<li>Enter how many answers were incorrect.</li>
+<li>Click the Calculate Grade button.</li>
+<li>View your correct answers and percentage.</li>
+<li>Check your calculated letter grade.</li>
+</ol>
+
+<p>
+The calculator automatically processes your information and
+displays the result within seconds.
+</p>
+
+<h2>How Does the Grade Calculator Work?</h2>
+
+<p>
+The EZ Grader Calculator uses a basic mathematical formula
+to calculate test scores. First, it subtracts incorrect answers
+from the total questions. Then, it calculates the percentage
+based on the correct answers.
+</p>
+
+<h3>Correct Answers Formula</h3>
+
+<p><strong>Correct Answers = Total Questions - Wrong Answers</strong></p>
+
+<h3>Percentage Formula</h3>
+
+<p>
+<strong>
+Percentage = (Correct Answers / Total Questions)   100
+</strong>
+</p>
+
+<h3>Example of Grade Calculation</h3>
+
+<p>
+Suppose a student takes a test with 50 questions and gets
+5 questions wrong.
+</p>
+
+<ul>
+<li>Total Questions: 50</li>
+<li>Wrong Answers: 5</li>
+<li>Correct Answers: 45</li>
+<li>Final Percentage: 90%</li>
+</ul>
+
+<p>
+The student's final test percentage is 90%.
+</p>
+
+<h2>Benefits of Using an Online EZ Grader</h2>
+
+<ul>
+<li><strong>Saves Time:</strong> Calculate test scores in seconds.</li>
+<li><strong>Easy to Use:</strong> Simple inputs make grading convenient.</li>
+<li><strong>Quick Results:</strong> Get correct answers and percentages instantly.</li>
+<li><strong>Teacher Friendly:</strong> Useful for classroom tests and quizzes.</li>
+<li><strong>Student Friendly:</strong> Check examination performance easily.</li>
+<li><strong>Free Tool:</strong> Calculate grades without complicated software.</li>
+</ul>
+
+<h2>Who Can Use This Calculator?</h2>
+
+<p>
+This online grade calculator is useful for teachers, students,
+tutors, parents, and educational professionals. Anyone who
+needs to calculate a test percentage can use this tool.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is the EZ Grader Calculator free?</h3>
+<p>
+Yes, this calculator is free to use. You can enter your test
+details and calculate your percentage without paying.
+</p>
+
+<h3>How do I calculate my test percentage?</h3>
+<p>
+Subtract the wrong answers from the total questions. Divide
+the correct answers by the total questions and multiply by 100.
+</p>
+
+<h3>Can teachers use this calculator?</h3>
+<p>
+Yes. Teachers can use it to grade classroom tests, quizzes,
+assignments, and practice examinations.
+</p>
+
+<h3>Can I calculate grades for different test sizes?</h3>
+<p>
+Yes. Enter any positive whole number as the total questions
+and a valid number of wrong answers.
+</p>
+
+<h3>Does the calculator show correct answers?</h3>
+<p>
+Yes. It displays correct answers, incorrect answers,
+test percentage, and a letter grade.
+</p>
+
+<h2>Calculate Your Grade Online</h2>
+
+<p>
+Make test grading easier with our free online EZ Grader
+Calculator. Enter your test details above and get your
+results quickly.
+</p>
+
+<p>
+Visit our website for more information and online grading tools:
+<a href="https://ezgraderscalculator.com/">
+EZ Grader Calculator
+</a>.
+</p>
+
+</div>
+</div>
+
+<script>
+
+function calculateGrade() {
+
+    const total = Number(document.getElementById("total").value);
+    const wrong = Number(document.getElementById("wrong").value);
+
+    const error = document.getElementById("error");
+    const result = document.getElementById("result");
+    const note = document.getElementById("redirectNote");
+
+    error.textContent = "";
+    result.style.display = "none";
+    note.textContent = "";
+
+    if (
+        !Number.isInteger(total) ||
+        !Number.isInteger(wrong) ||
+        total < 1 ||
+        wrong < 0 ||
+        wrong > total
+    ) {
+        error.textContent = "Please enter valid numbers.";
+        return;
+    }
+
+    const correct = total - wrong;
+    const percentage = (correct / total) * 100;
+
+    let grade;
+
+    if (percentage >= 90) {
+        grade = "A";
+    } else if (percentage >= 80) {
+        grade = "B";
+    } else if (percentage >= 70) {
+        grade = "C";
+    } else if (percentage >= 60) {
+        grade = "D";
+    } else {
+        grade = "F";
+    }
+
+    document.getElementById("correct").textContent = correct;
+    document.getElementById("incorrect").textContent = wrong;
+    document.getElementById("percentage").textContent =
+        percentage.toFixed(2) + "%";
+    document.getElementById("grade").textContent = grade;
+
+    result.style.display = "block";
+
+    note.textContent = "Returning to EZ Grader website in 5 seconds...";
+
+    setTimeout(function() {
+        window.location.href = "https://ezgraderscalculator.com/";
+    }, 5000);
+}
+
+</script>
+
+</body>
+</html>
